@@ -157,39 +157,7 @@
   <link rel="search" type="application/opensearchdescription+xml" title="Expanding Land Help" href="/opensearch.xml">
   <link rel="alternate" type="application/rss+xml" title="Expanding Land Updates" href="/rss.xml">
 
-  <style>
-    html, body {
-      margin: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #000;
-    }
-    iframe {
-      display: block;
-      width: 100%;
-      height: calc(100% - 72px);
-      border: 0;
-    }
-    .legal-bar {
-      height: 36px;
-      background: #111;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-      font-family: sans-serif;
-      font-size: 13px;
-    }
-    .legal-bar a {
-      color: #888;
-      text-decoration: none;
-    }
-    .legal-bar a:hover {
-      color: #ccc;
-      text-decoration: underline;
-    }
-  </style>
+  <style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f4f2f7}body.lm-web-help-frame{display:flex;flex-direction:column}body.lm-web-help-frame>iframe{display:block;border:0;width:100%;height:100%;flex:1 1 0;min-height:0}</style>
 <link rel="alternate" type="application/ld+json" href="https://help.expanding.land/knowledge/graph.jsonld">
     <!-- texts in the visitor's language (Legend Mod's language packs, developers/i18n) -->
     <script src="https://www.legendmod.ml/lib/lm-i18n.js" data-areas="site-help" charset="utf-8"></script>
@@ -254,61 +222,6 @@
     </div>
   </noscript>
 
-  <div class="legal-bar" style="border-bottom:1px solid #222">
-    <span id="hs-status" style="display:inline-flex;align-items:center;gap:5px;">
-      <span id="hs-dot" style="width:6px;height:6px;border-radius:50%;background:#ef4444;"></span>
-      <span id="hs-text" style="color:#ef4444;font-weight:600;">OFFLINE</span>
-      <span id="hs-info" style="color:#666;font-size:12px;"></span>
-    </span>
-    <span data-lm-lang-picker></span>
-    <a data-i18n="site.help.guide" href="/guide.html">Guide</a> <a data-i18n="site.help.dynamicMap" href="/dynamic-map.html">Dynamic map</a> <a data-i18n="site.help.projectFacts" href="/knowledge/">Project facts</a>
-    <a data-i18n="site.help.privacyPolicy" href="https://expanding.land/privacy.html">Privacy Policy</a>
-    <a data-i18n="site.help.termsOfService" href="https://expanding.land/terms.html">Terms of Service</a>
-    <a href="https://discord.com/invite/JUfpR9k" target="_blank" rel="noopener">Discord</a>
-    <a href="https://expanding.land">Expanding Land</a>
-  </div>
-  <iframe title="Expanding Land Help and Game Guide" data-i18n-title="site.help.expandingLandHelpAnd" src="https://jimboy3100.github.io/extras/legendffa.html" data-lm-lang-frame allowfullscreen loading="eager"></iframe>
-  <div class="legal-bar">
-    <a data-i18n="site.help.guide" href="/guide.html">Guide</a> <a data-i18n="site.help.dynamicMap" href="/dynamic-map.html">Dynamic map</a> <a data-i18n="site.help.projectFacts" href="/knowledge/">Project facts</a>
-    <a data-i18n="site.help.privacyPolicy" href="https://expanding.land/privacy.html">Privacy Policy</a>
-    <a data-i18n="site.help.termsOfService" href="https://expanding.land/terms.html">Terms of Service</a>
-    <a href="https://discord.com/invite/JUfpR9k" target="_blank" rel="noopener">Discord</a>
-    <a href="https://expanding.land">Expanding Land</a>
-  </div>
-  <script>
-  (function() {
-    var dot = document.getElementById('hs-dot');
-    var txt = document.getElementById('hs-text');
-    var info = document.getElementById('hs-info');
-    if (!dot) return;
-    /* texts in the visitor's language (developers/i18n in Legend Mod); English when they did not load */
-    var _t = function (k, en) { var s = window.lmT ? window.lmT(k) : ''; return s && s !== k ? s : en; };
-    var last = null;
-    function show() {
-      txt.textContent = last ? _t('site.help.live', 'LIVE') : _t('site.help.offline', 'OFFLINE');
-      info.textContent = last ? _t('site.help.playersSpectators', '· {0} playing, {1} spectating').replace('{0}', last.alive || 0).replace('{1}', last.spectators || 0) : '';
-    }
-    if (window.LMi18n) window.LMi18n.onChange(show);
-    show();
-    function go() {
-      fetch('https://ffa.legendmod.ml:8080/status', { mode: 'cors' })
-        .then(function(r) { return r.ok ? r.json() : Promise.reject(); })
-        .then(function(d) {
-          dot.style.background = '#22c55e';
-          txt.style.color = '#22c55e';
-          last = d || {};
-          show();
-        })
-        .catch(function() {
-          dot.style.background = '#ef4444';
-          txt.style.color = '#ef4444';
-          last = null;
-          show();
-        });
-    }
-    go();
-    setInterval(go, 60000);
-  })();
-  </script>
+  <iframe title="Expanding Land Help and Game Guide" data-i18n-title="site.help.expandingLandHelpAnd" src="https://www.legendmod.ml/extras/legendffa.html?layout=20261201" data-lm-lang-frame allowfullscreen loading="eager"></iframe>
 </body>
 </html>
