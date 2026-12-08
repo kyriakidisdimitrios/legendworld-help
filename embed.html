@@ -111,8 +111,12 @@
     </p>
 
     <h2 data-i18n="site.help.embed.livePreview">🎮 Live Preview</h2>
-    <div class="preview">
-      <iframe src="https://expanding.land/" title="Expanding Land — Free IO Game" data-i18n-title="site.help.embed.previewTitle" data-lm-lang-frame allowfullscreen></iframe>
+    <div class="preview" id="live-preview-box" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(15,23,42,.85);padding:28px;text-align:center;">
+      <p id="preview-hint" style="margin:0;color:#cbd5e1;max-width:460px;">Start the interactive game preview on demand so reading or copying embed snippets uses no background network or canvas resources.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+        <button type="button" id="preview-toggle-btn" class="copy-btn" style="position:static;padding:10px 18px;font-size:14px;">▶ Load Live Preview</button>
+        <a href="https://expanding.land/" target="_blank" rel="noopener" class="copy-btn" style="position:static;padding:10px 18px;font-size:14px;text-decoration:none;background:rgba(99,102,241,0.18);">Open in New Tab ↗</a>
+      </div>
     </div>
 
     <h2 data-i18n="site.help.embed.copyThisCode">📋 Copy This Code</h2>
@@ -194,16 +198,91 @@
   <script>
     /* texts in the visitor's language (developers/i18n in Legend Mod); English when they did not load */
     var _t = function (k, en) { var s = window.lmT ? window.lmT(k) : ''; return s && s !== k ? s : en; };
-    function copyCode(id) {
-      const box = document.getElementById(id);
-      const code = box.querySelector('code').textContent;
-      navigator.clipboard.writeText(code).then(() => {
-        const btn = box.querySelector('.copy-btn');
-        btn.textContent = _t('site.help.embed.copied', 'Copied!');
-        btn.classList.add('copied');
-        setTimeout(() => { btn.textContent = _t('site.help.embed.copy', 'Copy'); btn.classList.remove('copied'); }, 2000);
-      });
+    var _copyState = typeof WeakMap === 'function' ? new WeakMap() : null;
+    function setBtnFeedback(btn, label, copied) {
+      if (!btn || !btn.isConnected) return;
+      btn.textContent = label;
+      btn.classList.toggle('copied', !!copied);
     }
+    function legacyCopyText(box, codeText) {
+      var codeEl = box.querySelector('code');
+      var ta = document.createElement('textarea');
+      ta.value = codeText;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, codeText.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+      ta.remove();
+      if (!ok && codeEl && window.getSelection && document.createRange) {
+        try {
+          var range = document.createRange();
+          range.selectNodeContents(codeEl);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        } catch (_) { }
+      }
+      return ok;
+    }
+    function copyCode(id) {
+      var box = document.getElementById(id);
+      if (!box) return;
+      var codeEl = box.querySelector('code');
+      var btn = box.querySelector('.copy-btn');
+      if (!codeEl || !btn) return;
+      var code = codeEl.textContent || '';
+      var entry = (_copyState && _copyState.get(btn)) || { timer: null, seq: 0 };
+      if (entry.timer !== null) { clearTimeout(entry.timer); entry.timer = null; }
+      var seq = ++entry.seq;
+      if (_copyState) _copyState.set(btn, entry);
+
+      function finish(ok) {
+        if (_copyState && _copyState.get(btn) && _copyState.get(btn).seq !== seq) return;
+        setBtnFeedback(btn, ok ? _t('site.help.embed.copied', 'Copied!') : 'Press Ctrl+C', ok);
+        entry.timer = setTimeout(function () {
+          entry.timer = null;
+          if (_copyState && _copyState.get(btn) && _copyState.get(btn).seq !== seq) return;
+          setBtnFeedback(btn, _t('site.help.embed.copy', 'Copy'), false);
+        }, ok ? 2000 : 3500);
+      }
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          navigator.clipboard.writeText(code).then(function () {
+            finish(true);
+          }, function () {
+            finish(legacyCopyText(box, code));
+          });
+          return;
+        } catch (_) { }
+      }
+      finish(legacyCopyText(box, code));
+    }
+
+    (function () {
+      var preview = document.getElementById('live-preview-box');
+      var toggle = document.getElementById('preview-toggle-btn');
+      if (!preview || !toggle) return;
+      var frame = null;
+      toggle.addEventListener('click', function () {
+        if (frame) {
+          frame.remove();
+          frame = null;
+          toggle.textContent = '▶ Load Live Preview';
+          return;
+        }
+        frame = document.createElement('iframe');
+        frame.src = 'https://expanding.land/';
+        frame.title = _t('site.help.embed.previewTitle', 'Expanding Land — Free IO Game');
+        frame.setAttribute('data-lm-lang-frame', '');
+        frame.allowFullscreen = true;
+        preview.insertBefore(frame, preview.firstChild);
+        toggle.textContent = '⏹ Stop Preview';
+      });
+    })();
   </script>
 </body>
 </html>

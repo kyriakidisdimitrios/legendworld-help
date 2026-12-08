@@ -3,9 +3,9 @@
   <channel>
     <title>Expanding Land — Updates &amp; Changelog</title>
     <link>https://help.expanding.land/changelog.html</link>
-    <description>Latest updates, new features, bug fixes, server improvements, and community content for Expanding Land — the free IO game with 3840 players per arena and zero bots. Built entirely in C. Compatible with Legend Mod, Delta, and Agar2.</description>
+    <description>Latest updates, new features, bug fixes, server improvements, and community content for Expanding Land — the free IO game with a dynamic circular arena, FFA and Teams modes, and a C-based server where human and server-controlled bot populations vary by arena.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 05 Apr 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 05 Apr 2026 21:30:00 +0000</lastBuildDate>
     <atom:link href="https://help.expanding.land/rss.xml" rel="self" type="application/rss+xml"/>
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
     <image>
@@ -27,7 +27,7 @@
       <title>Leaderboard Sync Fix — No More Ghost Entries After Disconnect</title>
       <link>https://help.expanding.land/changelog.html</link>
       <guid isPermaLink="false">el-fix-2026-04-05-leaderboard</guid>
-      <pubDate>Sat, 05 Apr 2026 21:30:00 +0000</pubDate>
+      <pubDate>Sun, 05 Apr 2026 21:30:00 +0000</pubDate>
       <category>Bug Fix</category>
       <category>Server</category>
       <description>Fixed a bug where disconnected players and bots would remain as stale entries on the leaderboard. The server now correctly sends an empty leaderboard packet (count=0) when all players leave, so spectators and players always see an accurate leaderboard. Previously, the client would display old cached data indefinitely until a new player joined.</description>
@@ -37,17 +37,17 @@
       <title>Expanding Land Now Available for Gaming Portals — Free Embed Widget</title>
       <link>https://help.expanding.land/embed.html</link>
       <guid isPermaLink="false">el-news-2026-04-05-embed</guid>
-      <pubDate>Sat, 05 Apr 2026 20:00:00 +0000</pubDate>
+      <pubDate>Sun, 05 Apr 2026 20:00:00 +0000</pubDate>
       <category>News</category>
       <category>Gaming Portals</category>
-      <description>Gaming portals and websites can now embed Expanding Land directly on their pages with a simple iframe snippet. The free IO game supports 3840 active players and 256 spectators per arena — all real humans, zero bots. Visit the embed page to copy the code and add the game to your site in seconds.</description>
+      <description>Gaming portals and websites can now embed Expanding Land directly on their pages with a simple iframe snippet. The free IO game runs FFA and Teams arenas where human and server-controlled bot populations vary by arena. Visit the embed page to copy the code and add the game to your site in seconds.</description>
     </item>
 
     <item>
       <title>50 Bots Join the Arena — Expanding Land Beta Opens for Stress Testing</title>
       <link>https://expanding.land/</link>
       <guid isPermaLink="false">el-news-2026-04-05-50bots</guid>
-      <pubDate>Sat, 05 Apr 2026 19:00:00 +0000</pubDate>
+      <pubDate>Sun, 05 Apr 2026 19:00:00 +0000</pubDate>
       <description><![CDATA[
         <p><img src="https://www.legendmod.ml/banners/expanding-land-50bots.png" alt="50 bots in Expanding Land arena" style="max-width:100%;border-radius:8px;" /></p>
         <p>For the first time in Expanding Land history, <strong>50 AI-controlled bots</strong> have been unleashed into the arena. This is a <strong>beta stress-test</strong> — the bots are here to push the server to its limits before the upcoming alpha release.</p>
@@ -74,7 +74,7 @@
       <title>IO Games Glossary — 40+ Terms Every Player Should Know</title>
       <link>https://help.expanding.land/glossary.html</link>
       <guid isPermaLink="true">https://help.expanding.land/glossary.html</guid>
-      <pubDate>Fri, 04 Apr 2026 00:00:00 +0000</pubDate>
+      <pubDate>Sat, 04 Apr 2026 00:00:00 +0000</pubDate>
       <description><![CDATA[
         <p>Complete dictionary of IO game terms: splitting, tricksplit, popsplit, virus, W, mass, multiboxing, teaming, anti-team, and more. Learn the language of Agar.io, Slither.io, and Expanding Land.</p>
         <p>Includes more than 40 terms fully defined and sorted into categories.</p>
@@ -86,7 +86,7 @@
       <title>Best IO Games in 2026 — Top 15 Free Browser Games Ranked</title>
       <link>https://help.expanding.land/best-io-games.html</link>
       <guid isPermaLink="true">https://help.expanding.land/best-io-games.html</guid>
-      <pubDate>Fri, 04 Apr 2026 00:00:00 +0000</pubDate>
+      <pubDate>Sat, 04 Apr 2026 00:00:00 +0000</pubDate>
       <description><![CDATA[
         <p>The definitive ranked list of the best free IO games you can play in your browser in 2026. Featuring 15 games including Agar.io, Slither.io, Diep.io, Surviv.io, Krunker.io, and Expanding Land — with honest reviews, player counts, and a side-by-side comparison table.</p>
         <p>Includes a quick comparison of the top 5 cell/growth games by max players, bot status, map type, and cost.</p>
@@ -99,7 +99,7 @@
       <title>How to Get Good at IO Games — Complete Strategy Guide</title>
       <link>https://help.expanding.land/guide.html</link>
       <guid isPermaLink="true">https://help.expanding.land/guide.html</guid>
-      <pubDate>Fri, 04 Apr 2026 00:00:00 +0000</pubDate>
+      <pubDate>Sat, 04 Apr 2026 00:00:00 +0000</pubDate>
       <description><![CDATA[
         <p>A comprehensive strategy guide for cell IO games. Covers everything from basic controls to advanced techniques:</p>
         <ul>
@@ -121,7 +121,7 @@
       <title>Why No Bots? — How Expanding Land Keeps Every Player Real</title>
       <link>https://help.expanding.land/no-bots.html</link>
       <guid isPermaLink="true">https://help.expanding.land/no-bots.html</guid>
-      <pubDate>Fri, 04 Apr 2026 00:00:00 +0000</pubDate>
+      <pubDate>Sat, 04 Apr 2026 00:00:00 +0000</pubDate>
       <description><![CDATA[
         <p>Why does Expanding Land ban all bots? This article explains the strict no-bots policy and why real-player-only gameplay creates better competition:</p>
         <ul>
@@ -141,7 +141,7 @@
       <title>Agar.io vs. Expanding Land — Side-by-Side Comparison</title>
       <link>https://help.expanding.land/alternative.html</link>
       <guid isPermaLink="true">https://help.expanding.land/alternative.html</guid>
-      <pubDate>Fri, 04 Apr 2026 00:00:00 +0000</pubDate>
+      <pubDate>Sat, 04 Apr 2026 00:00:00 +0000</pubDate>
       <description><![CDATA[
         <p>A factual side-by-side comparison between Agar.io (launched 2015) and Expanding Land (launched 2026). Covers:</p>
         <ul>
@@ -164,7 +164,7 @@
       <title>April 2026 — Live Server Status, Anti-Flicker Spectate Fix &amp; Map Scale Display</title>
       <link>https://help.expanding.land/changelog.html</link>
       <guid isPermaLink="false">el-update-2026-04-05</guid>
-      <pubDate>Sat, 05 Apr 2026 00:00:00 +0000</pubDate>
+      <pubDate>Sun, 05 Apr 2026 00:00:00 +0000</pubDate>
       <description><![CDATA[
         <p><strong>New Features:</strong></p>
         <ul>
@@ -189,7 +189,7 @@
       <title>April 2026 — Viewport Culling, Session Isolation &amp; OOM Protection</title>
       <link>https://help.expanding.land/changelog.html</link>
       <guid isPermaLink="false">el-update-2026-04-03</guid>
-      <pubDate>Thu, 03 Apr 2026 00:00:00 +0000</pubDate>
+      <pubDate>Fri, 03 Apr 2026 00:00:00 +0000</pubDate>
       <description><![CDATA[
         <p><strong>Performance &amp; Stability:</strong></p>
         <ul>
@@ -238,7 +238,7 @@
       <title>March 2026 — Login Disconnect Fix for Legacy Servers</title>
       <link>https://help.expanding.land/changelog.html</link>
       <guid isPermaLink="false">el-update-2026-03-23</guid>
-      <pubDate>Sun, 23 Mar 2026 00:00:00 +0000</pubDate>
+      <pubDate>Mon, 23 Mar 2026 00:00:00 +0000</pubDate>
       <description><![CDATA[
         <p><strong>Login Security:</strong></p>
         <ul>
